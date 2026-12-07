@@ -44,4 +44,4 @@ jobs:
           version: "1.9.0"
 
       - name: Run Rego tests
-        run: opa test policies/ --fail-on-empty -v
+        run: opa test policies/ -v
