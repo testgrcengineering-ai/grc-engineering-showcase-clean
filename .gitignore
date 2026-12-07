@@ -1,0 +1,59 @@
+# Local environment files and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+.aws/
+.ssh/
+credentials
+credentials.*
+secrets/
+secrets.*
+*.secrets.*
+*service-account*.json
+
+# Terraform caches, state, plans and local variable values
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfplan.*
+tfplan
+tfplan.*
+*.tfvars
+*.tfvars.json
+# Reviewed non-sensitive S3 names only; keep other variable files ignored.
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+# Commit .terraform.lock.hcl when Terraform is introduced.
+
+# Generated evidence, reports and runtime output
+evidence/
+generated-evidence/
+artifacts/
+reports/
+coverage/
+test-results/
+*.log
+
+# Local tooling and build output
+.venv/
+__pycache__/
+*.py[cod]
+node_modules/
+dist/
+build/
+.DS_Store
+
+# Ignore rules are a safeguard, not a substitute for secret scanning or review.

@@ -1,0 +1,47 @@
+name: Showcase CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  terraform:
+    name: Validate S3 Terraform
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: S3
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.13.5"
+
+      - name: Check formatting
+        run: terraform fmt -check
+
+      - name: Initialise without the remote backend
+        run: terraform init -backend=false -input=false
+
+      - name: Validate configuration
+        run: terraform validate
+
+  opa:
+    name: Test S3 public access policy
+    runs-on: ubuntu-24.04
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: open-policy-agent/setup-opa@v2
+        with:
+          version: "1.9.0"
+
+      - name: Run Rego tests
+        run: opa test policies/ --fail-on-empty -v
